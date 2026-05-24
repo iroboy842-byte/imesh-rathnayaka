@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Results System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: white;
+    }
+
+    .box {
+      margin-top: 80px;
+      padding: 30px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .creator {
+      font-size: 14px;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #00c6ff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0072ff;
+    }
+
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h1>📊 Student Results System</h1>
+
+  <div class="creator">
+    Created by Iresh Akalanka
+  </div>
+
+  <input type="text" id="index" placeholder="Enter Index No">
+
+  <button onclick="searchResult()">
+    Search
+  </button>
+
+  <div id="output"></div>
+
+</div>
+
+<script>
+
+let data = [
+
+  {Index:"20567", Name:"Iresh Akalanka", Marks:"75"},
+  {Index:"20568", Name:"Yasiru Rashan", Marks:"70"},
+  {Index:"20569", Name:"Sayuri Hansika", Marks:"56"},
+  {Index:"20670", Name:"Sanduni Nisansala", Marks:"29"},
+  {Index:"20672", Name:"Lathika Hasini", Marks:"68"}
+
+];
+
+function searchResult(){
+
+  let index = document.getElementById("index").value;
+
+  let result = data.find(row => row.Index == index);
+
+  if(result){
+
+    document.getElementById("output").innerHTML =
+      "👤 Name : " + result.Name +
+      "<br>🆔 Index : " + result.Index +
+      "<br>📘 Marks : " + result.Marks;
+
+  }
+
+  else{
+
+    document.getElementById("output").innerHTML =
+      "❌ Result Not Found";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
